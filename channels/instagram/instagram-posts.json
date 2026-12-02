@@ -18,6 +18,13 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "알림톡·카카오채널",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -40,6 +47,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -61,6 +74,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -83,6 +102,13 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "알림톡·카카오채널",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -104,6 +130,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -125,6 +157,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -147,6 +181,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -169,6 +209,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -191,6 +237,13 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "단골·재방문",
+   "고객관리·CRM",
+   "알림톡·카카오채널",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -213,6 +266,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "쿠폰",
+   "단골·재방문",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -235,6 +294,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "단골·재방문",
+   "알림톡·카카오채널",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -257,6 +322,12 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "단골·재방문",
+   "알림톡·카카오채널",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -274,6 +345,8 @@
   "comments": 1,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -293,6 +366,11 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "리뷰·이벤트",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -310,6 +388,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -327,6 +407,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -344,6 +426,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -361,6 +445,10 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "단골·재방문"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -378,6 +466,11 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "적립·스탬프",
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -395,6 +488,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -412,6 +507,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -429,6 +526,8 @@
   "comments": 1,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -457,6 +556,10 @@
    "이번에 도도포인트 측 실수로 생일쿠폰이 오발송 되어 매장 점주들의 피해가 큽니다 평소에 워낙 민원 응대 서비스가 좋지 않아 이번 피해 보상도 제대로 받을 수 있을지 걱정이네요 . 맨날 피해 규모를 파악하고 있다고 말"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "쿠폰"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -474,6 +577,10 @@
   "comments": 1,
   "comment_examples": [],
   "owner_replies_seen": 1,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "경쟁 적립·CRM 제품"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -491,6 +598,10 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "관련",
+  "plus_topics": [
+   "적립·스탬프"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -508,6 +619,8 @@
   "comments": 1,
   "comment_examples": [],
   "owner_replies_seen": 1,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -535,6 +648,8 @@
    "리뷰 별점관리가 더 중요해졌군요…😂"
   ],
   "owner_replies_seen": 1,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -559,6 +674,8 @@
   "comments": 1,
   "comment_examples": [],
   "owner_replies_seen": 1,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -582,6 +699,8 @@
   "comments": 2,
   "comment_examples": [],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -605,6 +724,8 @@
   "comments": 2,
   "comment_examples": [],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -629,6 +750,8 @@
   "comments": 2,
   "comment_examples": [],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -653,6 +776,8 @@
   "comments": 2,
   "comment_examples": [],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -676,6 +801,8 @@
   "comments": 2,
   "comment_examples": [],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -702,6 +829,8 @@
    "기획전🔥"
   ],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -725,6 +854,8 @@
   "comments": 2,
   "comment_examples": [],
   "owner_replies_seen": 2,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -748,6 +879,8 @@
   "comments": 1,
   "comment_examples": [],
   "owner_replies_seen": 1,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -765,6 +898,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -788,6 +923,8 @@
    "토스야 고마워💖"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -805,6 +942,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -822,6 +961,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -839,6 +980,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -858,6 +1001,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -883,6 +1028,8 @@
    "우와아..!"
   ],
   "owner_replies_seen": 1,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -906,6 +1053,8 @@
    "아웅 재밌겠다 일정 때문에 못 가서 아쉬워요😂"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -933,6 +1082,8 @@
    "오옹 나중에는 기기없이 버추얼로 되려나요???👀👀"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -950,6 +1101,10 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "핵심",
+  "plus_topics": [
+   "적립·스탬프"
+  ],
   "evidence": "logged_out_post_page"
  },
  {
@@ -975,6 +1130,8 @@
    "소시지아조시💙"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -992,6 +1149,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1018,6 +1177,8 @@
    "사장님 대박 기원입니다 -세무사 안건-🔥🔥🔥"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1041,6 +1202,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1064,6 +1227,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1083,6 +1248,8 @@
    "😍"
   ],
   "owner_replies_seen": 1,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1106,6 +1273,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1129,6 +1298,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1152,6 +1323,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1175,6 +1348,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1200,6 +1375,8 @@
    "감사합니다❤️❤️"
   ],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1223,6 +1400,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1246,6 +1425,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  },
  {
@@ -1269,6 +1450,8 @@
   "comments": 0,
   "comment_examples": [],
   "owner_replies_seen": 0,
+  "plus_relevance": "무관",
+  "plus_topics": [],
   "evidence": "logged_out_post_page"
  }
 ]

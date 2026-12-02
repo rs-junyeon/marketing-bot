@@ -92,6 +92,9 @@
 | `tools/collect_naver_posts.py` | 네이버 블로그 본문 전체·댓글 전체 수집기(글 사이 2~3초) |
 | `tools/build_records.py` | 원자료 → 정리본 생성기. 댓글 작성자 닉네임·핸들·링크를 빼고 저장 |
 | `확인-필요.md` | 사람이 확인하거나 결정해야 하는 것 |
+| `벤치마킹-공통-특징.md` | 경쟁사 글의 공통 말투·구조·제목·CTA·주제 비율과 쿠핀 PLUS용 글 틀 |
+
+모든 글 CSV에는 `plus_relevance`(핵심/관련/무관)와 `plus_topics` 칸이 있습니다. 쿠핀 PLUS 주제(쿠폰·단골·적립·고객관리·알림톡)의 글만 걸러 볼 때 씁니다. 기준은 `tools/build_records.py`의 `plus_relevance()`에 있습니다.
 
 엑셀에서 열면 한글이 깨지지 않도록 CSV는 UTF-8 BOM으로 저장했습니다. 여러 값이 들어가는 칸은 `; `로 구분합니다.
 

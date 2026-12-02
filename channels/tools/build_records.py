@@ -50,6 +50,36 @@ SELF_BLOG_HOME = {
     "페이히어 팀 블로그(티스토리)": "https://blog.payhere.in/",
 }
 
+# 쿠핀 PLUS 핵심 주제(쿠폰·단골 관리). 주제별로 나눠 두면 어떤 소재를 다루는지 셀 수 있다.
+PLUS_TOPICS = {
+    "쿠폰": r"쿠폰",
+    "단골·재방문": r"단골|재방문|다시 오|재구매",
+    "적립·스탬프": r"적립|스탬프|포인트 ?(적립|사용|제도|서비스|카드)|멤버십",
+    "고객관리·CRM": r"고객 ?관리|고객 ?데이터|CRM|고객 ?DB|회원 ?관리",
+    "알림톡·카카오채널": r"알림톡|친구톡|카카오 ?(톡 ?)?채널|플러스친구|문자 ?발송|메시지 ?발송",
+    "리뷰·이벤트": r"리뷰 ?이벤트|영수증 ?리뷰|생일 ?(쿠폰|혜택)|QR ?이벤트",
+    # 경쟁 제품명 자체(도도포인트·단골플러스 등)도 쿠핀 PLUS와 같은 시장 이야기다
+    "경쟁 적립·CRM 제품": r"도도 ?포인트|단골플러스|단골톡|오모플레이|매장 ?포인트|고객 ?관리 ?프리미엄",
+}
+PLUS_RX = re.compile("|".join(f"(?:{p})" for p in PLUS_TOPICS.values()))
+
+
+def plus_relevance(title: str, text: str) -> tuple[str, list[str]]:
+    """쿠핀 PLUS 관련도.
+
+    - 핵심: 제목에 핵심 주제(쿠폰·단골·적립·고객관리·알림톡·경쟁 제품명)가 있다.
+    - 관련: 제목엔 없지만 본문에서 한 주제가 2번 이상, 핵심 단어가 모두 4번 이상 나온다.
+    - 무관: 그 밖(포스·세금·창업 등 같은 사장님 고객을 대상으로 한 일반 글).
+    """
+    t, b = title or "", text or ""
+    topics = [k for k, p in PLUS_TOPICS.items() if re.search(p, t) or len(re.findall(p, b)) >= 2]
+    if PLUS_RX.search(t):
+        return "핵심", topics
+    if topics and len(PLUS_RX.findall(b)) >= 4:
+        return "관련", topics
+    return "무관", []
+
+
 URL_RX = re.compile(r"https?://\S+|www\.\S+|blog\.naver\.com/\S+")
 MENTION_RX = re.compile(r"@[\w.]+")
 PHONE_RX = re.compile(r"0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}")
@@ -119,7 +149,14 @@ def write_json(path: Path, data) -> None:
 
 
 # ---------- 자체 블로그 ----------
-def build_self_blogs() -> list[dict]:
+def build_self_blogs(raw: Path) -> list[dict]:
+    bodies_path = raw / "self-blog-bodies.jsonl"
+    bodies = {}
+    if bodies_path.exists():
+        for line in bodies_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                b = json.loads(line)
+                bodies[b["url"]] = b.get("body_text") or ""
     rows = [json.loads(l) for l in (ROOT / "blogs" / "self-blog-posts.jsonl").read_text(encoding="utf-8").split("\n") if l.strip()]
     # 사이트 공통 메뉴 링크(글의 절반 이상에 나오는 링크)는 CTA에서 뺀다
     by_blog: dict[str, Counter] = {}
@@ -130,7 +167,9 @@ def build_self_blogs() -> list[dict]:
     for r in rows:
         common = {h for h, n in by_blog[r["blog"]].items() if n > counts[r["blog"]] * 0.5}
         cta = [c for c in r.get("cta_links") or [] if c.get("href") not in common or not c.get("href")]
+        rel, topics = plus_relevance(r.get("title") or "", bodies.get(r["url"]) or r.get("summary_by_company") or "")
         out.append({
+            "plus_relevance": rel, "plus_topics": topics,
             **{k: r.get(k) for k in ("competitor", "blog", "url", "title", "categories", "tags", "summary_by_company",
                                      "headings", "body_chars", "images", "brand_mentions", "coupon_mentions", "has_faq",
                                      "observed_at", "evidence")},
@@ -181,7 +220,9 @@ def build_naver(raw: Path) -> tuple[list[dict], list[dict], list[dict], list[dic
             themes = Counter(comment_theme(c) for c in cs)
             body = (d or {}).get("body_text") or ""
             ext_links = [u for u in (d or {}).get("links") or [] if "blog.naver.com" not in u]
+            rel, topics = plus_relevance(title, body or html.unescape(it.get("brief") or ""))
             posts.append({
+                "plus_relevance": rel, "plus_topics": topics,
                 "competitor": competitor, "blog_id": blog, "account_type": label, "url": url,
                 "published": kst(it.get("addDate")), "category": it.get("category"), "title": title,
                 "excerpt": html.unescape(it.get("brief") or "")[:300],
@@ -292,7 +333,9 @@ def build_instagram(raw: Path) -> tuple[list[dict], list[dict]]:
         m = re.match(r"팔로워 ([\d,.K만천]+)명, 팔로잉 ([\d,.K]+)명, 게시물 ([\d,]+)개", p.get("og") or "")
         mine = [parse_ig(v, handle) for k, v in posts_raw.items() if v.get("handle") == handle]
         for r in mine:
+            rel, topics = plus_relevance(r["caption"].split("\n")[0], r["caption"])
             rows.append({"competitor": competitor, "account": handle, "account_type": label, **r,
+                         "plus_relevance": rel, "plus_topics": topics,
                          "evidence": "logged_out_post_page"})
         accounts.append({
             "competitor": competitor, "channel": "인스타그램", "account": handle, "account_type": label,
@@ -309,15 +352,15 @@ def build_instagram(raw: Path) -> tuple[list[dict], list[dict]]:
 
 def main(raw_dir: str) -> None:
     raw = Path(raw_dir).expanduser()
-    self_rows = build_self_blogs()
+    self_rows = build_self_blogs(raw)
     write_csv(ROOT / "blogs" / "self-blog-posts.csv", self_rows,
-              ["competitor", "blog", "published", "title", "categories", "tags", "summary_by_company", "headings",
+              ["competitor", "blog", "published", "plus_relevance", "plus_topics", "title", "categories", "tags", "summary_by_company", "headings",
                "body_chars", "images", "brand_mentions", "coupon_mentions", "has_faq", "cta", "url", "engagement",
                "observed_at", "evidence"])
 
     nposts, ndetail, ncomments, naccounts = build_naver(raw)
     write_csv(ROOT / "blogs" / "naver-blog-posts.csv", nposts,
-              ["competitor", "blog_id", "account_type", "published", "category", "title", "excerpt", "likes",
+              ["competitor", "blog_id", "account_type", "published", "plus_relevance", "plus_topics", "category", "title", "excerpt", "likes",
                "comments", "shares", "photos", "video_thumbnail", "body_chars", "images", "videos", "tags", "headings",
                "external_links", "comments_collected", "secret_comments", "owner_replies", "comment_themes", "url",
                "evidence"])
@@ -329,7 +372,7 @@ def main(raw_dir: str) -> None:
 
     igrows, igaccounts = build_instagram(raw)
     write_csv(ROOT / "instagram" / "instagram-posts.csv", igrows,
-              ["competitor", "account", "account_type", "posted", "format", "collab_with_other_account", "caption",
+              ["competitor", "account", "account_type", "posted", "plus_relevance", "plus_topics", "format", "collab_with_other_account", "caption",
                "hashtags", "likes", "likes_source", "comments", "comment_examples", "owner_replies_seen", "url", "evidence"])
     write_json(ROOT / "instagram" / "instagram-posts.json", igrows)
 
