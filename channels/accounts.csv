@@ -1,0 +1,17 @@
+﻿competitor,channel,account,account_type,url,total_posts_shown,collected,first_post,last_post,followers,total_visitors,official_badge,coverage
+단골톡,자체 블로그,단골톡 블로그,브랜드 공식,https://dangoltalk.co.kr/blog,76,76,2026-08-25,2026-11-30,,,,sitemap 전체 글(제목·날짜·회사 요약문·소제목·분량·CTA) + 본문 전체(raw/)
+토스포스 쿠폰,자체 블로그,토스플레이스 사장님 스토리,브랜드 공식,https://tossplace.com/story,485,485,2023-03-13,2026-12-01,,,,sitemap 전체 글(제목·날짜·회사 요약문·소제목·분량·CTA) + 본문 전체(raw/)
+페이히어,자체 블로그,페이히어 블로그,브랜드 공식,https://payhere.in/blog/,218,218,2024-01-18,2026-11-27,,,,sitemap 전체 글(제목·날짜·회사 요약문·소제목·분량·CTA) + 본문 전체(raw/)
+페이히어,자체 블로그,페이히어 팀 블로그(티스토리),채용·팀 문화,https://blog.payhere.in/,32,32,2024-05-03,2026-11-27,,,,sitemap 전체 글(제목·날짜·회사 요약문·소제목·분량·CTA) + 본문 전체(raw/)
+토스포스 쿠폰,네이버 블로그,toss_place,브랜드 공식(토스플레이스),https://blog.naver.com/toss_place,161,161,2024-09-24,2026-12-02,9,5488,False,전체 글 목록(공감·댓글·공유 수) + 본문 전체 161/161 + 댓글 전체
+페이히어,네이버 블로그,payhere,브랜드 공식,https://blog.naver.com/payhere,800,800,2020-03-13,2026-12-01,806,710703,True,전체 글 목록(공감·댓글·공유 수) + 본문 전체 800/800 + 댓글 전체
+도도포인트,네이버 블로그,runningdodo,브랜드 공식(도도 솔루션),https://blog.naver.com/runningdodo,79,79,2018-10-11,2024-02-13,857,512849,True,전체 글 목록(공감·댓글·공유 수) + 본문 전체 79/79 + 댓글 전체
+도도포인트,네이버 블로그,placen_offical,운영사(플레이스엔) 공식,https://blog.naver.com/placen_offical,3,3,2025-06-24,2025-07-07,0,783,False,전체 글 목록(공감·댓글·공유 수) + 본문 전체 3/3 + 댓글 전체
+단골플러스,네이버 블로그,nicedgteam,브랜드 공식(단골플러스·나이스오더),https://blog.naver.com/nicedgteam,65,65,2015-10-19,2022-01-27,128,143022,True,전체 글 목록(공감·댓글·공유 수) + 본문 전체 65/65 + 댓글 전체
+단골플러스,네이버 블로그,okpos_official,"운영사(오케이포스) 공식 - 홈페이지 링크 없음, 참고용",https://blog.naver.com/okpos_official,241,241,2021-08-05,2026-11-23,248,116905,True,전체 글 목록(공감·댓글·공유 수) + 본문 전체 241/241 + 댓글 전체
+단골톡,네이버 블로그,omoplay,"운영사(헤드리스·오모플레이) 공식 - 홈페이지 링크 없음, 참고용",https://blog.naver.com/omoplay,64,64,2024-06-26,2026-03-06,13,3531,False,전체 글 목록(공감·댓글·공유 수) + 본문 전체 64/64 + 댓글 전체
+단골톡,인스타그램,dangoltalk,브랜드 공식,https://www.instagram.com/dangoltalk/,72,12,2026-11-25,2026-11-30,497,,,로그인 없이 보이는 최근 게시물 12개만(전체는 로그인 필요)
+토스포스 쿠폰,인스타그램,toss.place,브랜드 공식(토스플레이스),https://www.instagram.com/toss.place/,246,12,2026-11-03,2026-12-01,15K,,,로그인 없이 보이는 최근 게시물 12개만(전체는 로그인 필요)
+페이히어,인스타그램,payhere.in,브랜드 공식,https://www.instagram.com/payhere.in/,782,12,2026-10-16,2026-12-01,13K,,,로그인 없이 보이는 최근 게시물 12개만(전체는 로그인 필요)
+도도포인트,인스타그램,dodopoint_official,브랜드 공식,https://www.instagram.com/dodopoint_official/,202,12,2023-05-18,2025-05-20,"2,306",,,로그인 없이 보이는 최근 게시물 12개만(전체는 로그인 필요)
+도도포인트,인스타그램,placen_official,운영사(플레이스엔) 공식,https://www.instagram.com/placen_official/,86,12,2026-02-27,2026-06-25,119,,,로그인 없이 보이는 최근 게시물 12개만(전체는 로그인 필요)
