@@ -6,7 +6,7 @@ channels/ 아래에 정리본을 만든다.
 
 사용: python3 channels/tools/build_records.py <raw_dir>
   raw_dir: nb_<blogId>.json(글 목록), naver-posts-full.jsonl(본문·댓글 전체), naver-blog-stats.json,
-           ig_profiles.json, ig_posts.json 이 있는 폴더(보통 channels/raw)
+           ig_profiles.json, ig_posts.json, (있으면) ig-manual-*.json·ig-ocr.json 이 있는 폴더(보통 channels/raw)
   self-blog-posts.jsonl 은 collect_self_blogs.py 결과(channels/blogs/)를 그대로 읽는다.
 """
 
@@ -86,9 +86,14 @@ PHONE_RX = re.compile(r"0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}")
 EMAIL_RX = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 
 
+# 로그인한 인스타 화면은 '2일좋아요 13개답글 달기'처럼 시간·좋아요·답글 버튼이 한 줄로 붙어 댓글 끝에 딸려 온다
+IG_UI_TAIL_RX = re.compile(r"\s*(\d+(초|분|시간|일|주)|\d+월 \d+일)?\s*(좋아요 [\d,]+개)?\s*답글 달기\s*$")
+
+
 def clean_comment(text: str) -> str:
     """댓글에서 다른 사람 블로그·계정 링크, 멘션, 전화번호, 이메일을 지운다."""
-    t = URL_RX.sub("[링크]", text or "")
+    t = IG_UI_TAIL_RX.sub("", text or "")
+    t = URL_RX.sub("[링크]", t)
     t = EMAIL_RX.sub("[이메일]", t)
     t = PHONE_RX.sub("[전화번호]", t)
     t = MENTION_RX.sub("@[계정]", t)
@@ -324,19 +329,106 @@ def parse_ig(v: dict, handle: str) -> dict:
     }
 
 
-def build_instagram(raw: Path) -> tuple[list[dict], list[dict]]:
+def ig_count(v) -> int | None:
+    """인스타 화면 숫자('1,234', '1.2만', '3천', '1.5K')를 정수로."""
+    if v in (None, ""):
+        return None
+    t = str(v).replace(",", "").strip()
+    for unit, mul in (("만", 10_000), ("천", 1_000), ("K", 1_000), ("M", 1_000_000)):
+        if t.endswith(unit):
+            try:
+                return int(float(t[:-1]) * mul)
+            except ValueError:
+                return None
+    return to_int(t)
+
+
+def load_ig_manual(raw: Path) -> dict[str, dict]:
+    """북마클릿 내보내기(raw/ig-manual-*.json)를 게시물 코드별로 모은다. 같은 게시물은 나중에 본 기록을 쓴다."""
+    out: dict[str, dict] = {}
+    mixed: list[str] = []
+    for f in sorted(raw.glob("ig-manual-*.json")):
+        for p in json.loads(f.read_text(encoding="utf-8")).get("posts", []):
+            # 저장 도중 다음 게시물로 넘긴 기록: 코드(사진)와 주소(캡션·댓글)가 서로 다른 게시물이라 쓰지 않는다
+            if p["code"] not in p.get("url", ""):
+                mixed.append(p["code"])
+                continue
+            prev = out.get(p["code"])
+            if not prev or (p.get("observed_at") or "") >= (prev.get("observed_at") or ""):
+                out[p["code"]] = p
+    missing = sorted(set(mixed) - set(out))
+    if missing:
+        print(f"섞인 인스타 기록 {len(mixed)}개 제외, 다시 저장할 게시물: " + ", ".join(f"https://www.instagram.com/p/{c}/" for c in missing))
+    return out
+
+
+def manual_row(p: dict, handle: str, ocr: dict[str, list[str]]) -> tuple[dict, list[dict]]:
+    """북마클릿 기록 → instagram-posts 행 + 댓글 행(작성자 식별자 없음).
+
+    이미지 속 글자(OCR)는 raw/ig-ocr.json 에 전체가 있고, 정리본에는 블로그 본문처럼 앞 300자만 넣는다.
+    """
+    # 로그인 화면은 캡션 끝에 '수정됨 · 1주' 같은 표시가 붙어 온다
+    caption = re.sub(r"\s*(수정됨)?[\s\xa0·]*\d+(초|분|시간|일|주)\s*$", "", p.get("caption") or "").strip()
+    slides = p.get("slides") or []
+    image_text = "\n\n".join(t for t in ocr.get(p["code"], []) if t.strip())
+    comments = p.get("comments") or []
+    public = [c for c in comments if c.get("text") and not c.get("by_owner")]
+    row = {
+        "url": f"https://www.instagram.com/{handle}/{'reel' if '/reel/' in p['url'] else 'p'}/{p['code']}/",
+        "posted": kst(p.get("posted")),
+        # 로그인 화면은 릴스도 /p/ 주소로 열려서 북마클릿이 본 형식(영상 유무)을 따른다
+        "format": "릴스" if "/reel/" in p["url"] or "릴스" in (p.get("format") or "") else ("동영상" if "동영상" in (p.get("format") or "") else "사진·캐러셀"),
+        "collab_with_other_account": bool(p.get("account")) and p.get("account") != handle,
+        "caption": caption[:1200], "hashtags": p.get("hashtags") or re.findall(r"#[^\s#]+", caption),
+        "likes": ig_count(p.get("likes")),
+        "likes_source": "화면(로그인)" if p.get("likes") not in (None, "") else ("비공개(계정이 좋아요 수를 숨김)" if p.get("likes_hidden") else None),
+        "comments": ig_count(p.get("comment_count_shown")) if p.get("comment_count_shown") not in (None, "") else len(comments),
+        "comments_collected": len(comments),
+        "comment_examples": [clean_comment(c["text"]) for c in public][:5],
+        "owner_replies_seen": sum(1 for c in comments if c.get("by_owner")),
+        "slides": len(slides),
+        "image_text_chars": len(image_text) if p["code"] in ocr else None,
+        "image_text_excerpt": PHONE_RX.sub("[전화번호]", EMAIL_RX.sub("[이메일]", re.sub(r"\s+", " ", image_text)))[:300],
+        "_image_text": image_text,
+    }
+    crow = [{
+        "post_url": row["url"], "post_posted": row["posted"], "comment_date": kst(c.get("date")),
+        "is_reply": c.get("is_reply"), "by_owner": c.get("by_owner"), "likes": c.get("likes"),
+        "theme": comment_theme(c), "text": clean_comment(c.get("text") or ""),
+    } for c in comments]
+    return row, crow
+
+
+def build_instagram(raw: Path) -> tuple[list[dict], list[dict], list[dict]]:
     profiles = json.loads((raw / "ig_profiles.json").read_text(encoding="utf-8"))
     posts_raw = json.loads((raw / "ig_posts.json").read_text(encoding="utf-8"))
-    rows, accounts = [], []
+    manual = load_ig_manual(raw)
+    ocr_path = raw / "ig-ocr.json"
+    ocr = json.loads(ocr_path.read_text(encoding="utf-8")) if ocr_path.exists() else {}
+    rows, comment_rows, accounts = [], [], []
     for competitor, handle, label in INSTAGRAM:
         p = profiles[handle]
         m = re.match(r"팔로워 ([\d,.K만천]+)명, 팔로잉 ([\d,.K]+)명, 게시물 ([\d,]+)개", p.get("og") or "")
-        mine = [parse_ig(v, handle) for k, v in posts_raw.items() if v.get("handle") == handle]
-        for r in mine:
-            rel, topics = plus_relevance(r["caption"].split("\n")[0], r["caption"])
+        # 로그인 없이 본 기록(최근 12개) + 로그인해서 북마클릿으로 본 기록. 같은 게시물이면 북마클릿 기록을 쓴다.
+        by_code: dict[str, tuple[dict, str, list[dict]]] = {}
+        for v in posts_raw.values():
+            if v.get("handle") == handle:
+                r = parse_ig(v, handle)
+                code = r["url"].rstrip("/").rsplit("/", 1)[-1]
+                by_code[code] = (r, "logged_out_post_page", [])
+        for code, mp in manual.items():
+            owner_in_url = (re.search(r"instagram\.com/([^/]+)/(p|reel)/", mp.get("url") or "") or [None, None])[1]
+            if handle in {mp.get("account"), owner_in_url, *(mp.get("header_handles") or [])}:
+                r, crow = manual_row(mp, handle, ocr)
+                by_code[code] = (r, "manual_logged_in_bookmarklet", crow)
+        for r, evidence, crow in by_code.values():
+            image_text = r.pop("_image_text", "")
+            rel, topics = plus_relevance(r["caption"].split("\n")[0], r["caption"] + "\n" + image_text)
             rows.append({"competitor": competitor, "account": handle, "account_type": label, **r,
-                         "plus_relevance": rel, "plus_topics": topics,
-                         "evidence": "logged_out_post_page"})
+                         "plus_relevance": rel, "plus_topics": topics, "evidence": evidence})
+            comment_rows += [{"competitor": competitor, "account": handle, **c} for c in crow]
+        mine = [r for r, _, _ in by_code.values()]
+        n_manual = sum(1 for _, e, _ in by_code.values() if e.startswith("manual"))
         accounts.append({
             "competitor": competitor, "channel": "인스타그램", "account": handle, "account_type": label,
             "url": f"https://www.instagram.com/{handle}/",
@@ -344,10 +436,11 @@ def build_instagram(raw: Path) -> tuple[list[dict], list[dict]]:
             "followers": m.group(1) if m else None,
             "first_post": min((r["posted"] or "")[:10] for r in mine) if mine else None,
             "last_post": max((r["posted"] or "")[:10] for r in mine) if mine else None,
-            "coverage": "로그인 없이 보이는 최근 게시물 12개만(전체는 로그인 필요)",
+            "coverage": (f"로그인해서 직접 연 게시물 {n_manual}개(댓글 펼침) + " if n_manual else "")
+                        + "로그인 없이 보이는 최근 게시물 12개",
         })
     rows.sort(key=lambda r: (r["competitor"], r["account"], r["posted"] or ""), reverse=False)
-    return rows, accounts
+    return rows, comment_rows, accounts
 
 
 def main(raw_dir: str) -> None:
@@ -370,11 +463,14 @@ def main(raw_dir: str) -> None:
               ["competitor", "blog_id", "post_published", "post_title", "comment_date", "is_reply", "by_owner", "secret",
                "deleted", "commenter_looks_business", "sympathy", "theme", "text", "post_url"])
 
-    igrows, igaccounts = build_instagram(raw)
+    igrows, igcomments, igaccounts = build_instagram(raw)
     write_csv(ROOT / "instagram" / "instagram-posts.csv", igrows,
               ["competitor", "account", "account_type", "posted", "plus_relevance", "plus_topics", "format", "collab_with_other_account", "caption",
-               "hashtags", "likes", "likes_source", "comments", "comment_examples", "owner_replies_seen", "url", "evidence"])
+               "hashtags", "likes", "likes_source", "comments", "comments_collected", "comment_examples", "owner_replies_seen",
+               "slides", "image_text_chars", "image_text_excerpt", "url", "evidence"])
     write_json(ROOT / "instagram" / "instagram-posts.json", igrows)
+    write_csv(ROOT / "instagram" / "instagram-comments.csv", igcomments,
+              ["competitor", "account", "post_posted", "comment_date", "is_reply", "by_owner", "likes", "theme", "text", "post_url"])
 
     self_accounts = []
     for blog in sorted({r["blog"] for r in self_rows}):
@@ -393,7 +489,7 @@ def main(raw_dir: str) -> None:
               ["competitor", "channel", "account", "account_type", "url", "total_posts_shown", "collected",
                "first_post", "last_post", "followers", "total_visitors", "official_badge", "coverage"])
     print(f"self {len(self_rows)} / naver {len(nposts)} (with comments {len(ndetail)}, comments {len(ncomments)})"
-          f" / instagram {len(igrows)} / accounts {len(accounts)}")
+          f" / instagram {len(igrows)} (comments {len(igcomments)}) / accounts {len(accounts)}")
 
 
 if __name__ == "__main__":
