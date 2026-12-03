@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>경쟁사 채널 조사와 쿠핀 PLUS 봇 적용 방안</title><style>
+@page{size:A4;margin:13mm 13mm}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#111827;font-size:11.3px;line-height:1.55;margin:0}
+header{border-bottom:3px solid #111827;padding-bottom:8px;margin-bottom:10px}.eyebrow{font-size:10.5px;color:#6b7280;letter-spacing:.04em}
+h1{font-size:22px;margin:2px 0 4px}h2{font-size:15px;margin:16px 0 6px;break-after:avoid}h3{font-size:12px;margin:10px 0 4px;break-after:avoid}
+.lead{margin:0;color:#374151}.muted{color:#6b7280}code{font-size:10px;background:#f3f4f6;padding:0 3px;border-radius:3px}
+.answer{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:4px 14px 6px;margin-bottom:6px}.answer li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:4px 0 8px}th,td{border:1px solid #e5e7eb;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f3f4f6;font-size:10.5px}
+tr{break-inside:avoid}thead{display:table-header-group}
+blockquote{margin:6px 0;background:#fff7ed;border-left:3px solid #f59e0b;padding:4px 10px}
+.note{background:#f9fafb;border-left:3px solid #9ca3af;padding:4px 8px;margin:6px 0}
+.tag{font-size:9.8px;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:0 6px;white-space:nowrap}
+.tag.in{background:#fef3c7;color:#92400e}
+sup a{color:#2563eb;text-decoration:none;font-size:9px}
+ol.src{font-size:9.6px;color:#374151;padding-left:22px}ol.src li{margin:2px 0;break-inside:avoid}ol.src q{color:#6b7280}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shots figure{margin:0;border:1px solid #e5e7eb;border-radius:6px;padding:4px;break-inside:avoid}
+.shots img{width:100%;max-height:260px;object-fit:cover;object-position:top}.shots figcaption{font-size:9.8px;color:#6b7280}
+</style></head><body><header><div class="eyebrow">알에스팀 마케팅 봇 · 2026-12-01 회의 후속 · 작성 전준연 · 2026-12-03</div><h1>경쟁사 채널 조사와 쿠핀 PLUS 봇 적용 방안</h1><p class="lead">2026-12-01 회의에서 받은 할 일 4가지(채널 조사, 자동화 나열, 방향, 봇 적용)를 정리했습니다. 목표는 쿠핀 PLUS 사장님 초기 유입입니다.</p></header><style>.nowrap1 td:first-child{white-space:nowrap}</style><div class="answer"><h2>한눈에 보기</h2><ul><li><b>채널 조사</b>: 경쟁사 블로그 2,224개, 인스타그램 207개(댓글 1,713개)를 봤습니다. 블로그는 반응보다 검색 유입용이고, 인스타그램 팔로워는 사장님보다 손님입니다. 유튜브는 경쟁사 모두 약합니다. 카페는 회사 계정을 기다리는 중입니다.</li><li><b>방향(의견)</b>: ① 검색 콘텐츠 ② 손님 쿠폰 화면·가게 이벤트로 사장님 유입 ③ 문의·가입 중단 사장님 회수 ④ 지원사업·제휴 모니터링. 경쟁사 분석은 광고 역추적보다 콘텐츠·불만 모니터링이 실제로 쓸모 있었습니다.</li><li><b>봇 적용</b>: 봇 7개를 '언제 → 입력 → 하는 일 → 사람 확인 → 측정' 순서로 적었습니다. 게시·발송·연락은 모두 사람이 승인한 뒤에 합니다.</li><li><b>먼저 정할 것</b>: 가입 UTM 데이터 열람, 쿠핀 채널 운영 여부, 손님 쿠폰 화면 문구, 모니터링 수집 방식입니다(5장).</li></ul></div><h2>회의에서 받은 할 일과 이 문서의 위치</h2>
+<table><thead><tr><th>할 일 (2026-12-01 회의)</th><th>상태</th><th>이 문서</th></tr></thead><tbody><tr><td>1. 채널 조사: 네이버 블로그·인스타그램 운영 방식, &#x27;아프니까 사장이다&#x27; 카페</td><td>블로그·인스타 완료, 카페는 회사 계정 대기</td><td>1장</td></tr><tr><td>2. 자동화할 수 있는 것 폭넓게 나열 (블로그·카페·인스타 외 유튜브, AI 검색, 앱 리뷰 포함)</td><td>완료</td><td>2장</td></tr><tr><td>3. 우리가 만들 수 있는 방향 (기준: 초기 유입)</td><td>완료 (의견)</td><td>3장</td></tr><tr><td>4. 채널별 봇 적용 방법</td><td>완료 (설계 수준)</td><td>4장</td></tr></tbody></table>
+<ul>
+<li>표시: <span class="tag">확인</span> 이번 조사에서 직접 본 것 / <span class="tag in">의견</span> 제 판단입니다.</li>
+<li><b>보류</b>: 비용 추정(광고비·메시지·AI 사용료)과 운영 세부. 운영에 쓸 AI 모델도 <b>미정</b>입니다.</li>
+</ul>
+<h2>1. 채널 조사 결과</h2>
+<h3>1-1. 무엇을 얼마나 봤나</h3>
+<table><thead><tr><th>채널</th><th>모은 것</th><th>범위</th></tr></thead><tbody><tr><td>경쟁사 자체 블로그</td><td>글 811개 (본문 전체)</td><td>토스 사장님 스토리, 페이히어 블로그·팀 블로그, 단골톡 블로그 전부</td></tr><tr><td>네이버 블로그</td><td>글 1,413개 (본문 전체), 댓글 2,192개</td><td>브랜드 공식 1,105개 + 운영사 308개 (참고용)</td></tr><tr><td>인스타그램</td><td>게시물 207개, 댓글 1,713개, 카드뉴스 속 글자</td><td>토스 60, 페이히어 50, 단골톡 30, 플레이스앤 27 (최근 6개월) + 도도포인트 40 (운영 멈춘 계정의 옛 글)</td></tr><tr><td>유튜브</td><td>채널 규모 확인</td><td>4곳</td></tr><tr><td>&#x27;아프니까 사장이다&#x27; 카페</td><td>0건</td><td>회사 계정을 받은 뒤 진행</td></tr></tbody></table>
+<table class="nowrap1"><thead><tr><th>경쟁사</th><th>블로그</th><th>인스타그램</th><th>지금 상태</th></tr></thead><tbody><tr><td>토스포스 쿠폰</td><td>자체 485개 + 네이버 161개 (같은 글을 두 곳에)</td><td>팔로워 1.5만, 좋아요 중간값 235</td><td>활발</td></tr><tr><td>페이히어</td><td>자체 250개 + 네이버 800개</td><td>팔로워 1.3만, 좋아요 중간값 7</td><td>활발</td></tr><tr><td>단골톡</td><td>자체 76개 (2026-08 시작, 9월에만 35개)</td><td>팔로워 497, 좋아요 0~1</td><td>최근 시작, 양이 많음</td></tr><tr><td>도도포인트</td><td>네이버 79개 (2024-02 멈춤)</td><td>2025-05 멈춤. 운영사 플레이스앤 계정으로 옮김</td><td>브랜드 채널 멈춤</td></tr><tr><td>단골플러스</td><td>네이버 65개 (2022-01 멈춤)</td><td>공식 계정 못 찾음</td><td>멈춤. 운영사 오케이포스 블로그는 활발</td></tr></tbody></table>
+<h3>1-2. 블로그: 반응이 아니라 검색 유입용 <span class="tag">확인</span></h3>
+<ul>
+<li>공감·댓글은 글당 0~3개입니다. 그래도 모든 회사가 같은 틀로 꾸준히 씁니다.</li>
+<li><b>공통 글 틀</b></li>
+<ul>
+<li>말투: 사장님에게 말 거는 해요체 (토스 92~94%)</li>
+<li>제목: 검색어를 앞에 둡니다. 예: &quot;간이과세자란? 일반과세자와의 차이, 혜택, 주의점까지 알려드려요&quot;. 숫자가 들어간 제목이 35~44%입니다.</li>
+<li>첫 문단: 상황 공감 → 그냥 하면 생기는 문제 → &quot;오늘은 ~를 알려드릴게요&quot;</li>
+<li>본문: 질문형 소제목(토스 91~98%), 글 끝 FAQ</li>
+<li>마지막 400자 안 상담·신청 CTA: 81~99%. &quot;무료&quot;, &quot;비용이 발생하지 않습니다&quot;를 꼭 넣습니다.</li>
+</ul>
+<li><b>주제는 제품보다 사장님 생활 정보입니다.</b> 토스 네이버 글의 49%가 세금·법·지원금이고, 89개 중 56개는 본문에 &#x27;토스&#x27;라는 말이 아예 없습니다.</li>
+<li><b>정책 이슈가 생기면 며칠 안에 체크리스트 글을 올립니다.</b> 반응 1위 글도 대부분 이런 글입니다(예: 민생회복 소비쿠폰 체크리스트).</li>
+<li>단골톡은 CTA 링크에 UTM을 붙여 유입 경로를 추적합니다.</li>
+</ul>
+<h3>1-3. 인스타그램: 팔로워는 사장님보다 손님 <span class="tag">확인</span></h3>
+<table><thead><tr><th></th><th>토스</th><th>페이히어</th><th>단골톡</th><th>플레이스앤</th></tr></thead><tbody><tr><td>게시 빈도</td><td>주 2.5개</td><td>주 2.9개</td><td>주 4.3개</td><td>주 0.8개</td></tr><tr><td>좋아요 중간값</td><td><b>235</b></td><td>7</td><td>0~1</td><td>2.5</td></tr><tr><td>쿠핀 PLUS 관련 글</td><td>5/60</td><td>7/50</td><td><b>30/30</b></td><td>13/27</td></tr></tbody></table>
+<ul>
+<li><b>쿠핀 PLUS 주제(쿠폰·단골)를 많이 다룰수록 반응이 낮습니다.</b> 단골톡은 기능 카드를 주 4회 넘게 올리지만 댓글이 0개입니다.</li>
+<li><b>반응이 나는 형식 세 가지</b></li>
+<ol>
+<li>응모형 이벤트: 토스 &#x27;가맹점 50만 돌파&#x27; 좋아요 1,224, 댓글 571. &#x27;토스 쓰는 전국 사장 자랑&#x27;처럼 가게 계정을 태그하고 손님이 응모합니다.</li>
+<li>사장님이 나오는 릴스: 토스 367 대 정보 카드 228, 페이히어 97 대 6</li>
+<li>가게 계정과 공동 게시: 페이히어 77 대 단독 6</li>
+</ol>
+<li>댓글 1,713개 대부분이 응모와 친구 태그이고, 제품 이야기는 4%뿐입니다.</li>
+</ul>
+<h3>1-4. 유튜브: 모든 경쟁사가 약함 <span class="tag">확인, 2026-12-03</span></h3>
+<table><thead><tr><th>채널</th><th>구독자</th><th>동영상</th><th>내용</th></tr></thead><tbody><tr><td>페이히어</td><td>1.62천</td><td>263</td><td>이용 가이드, 가맹점 인터뷰, &#x27;사장으로 돈 벌기&#x27;</td></tr><tr><td>토스플레이스</td><td>709</td><td>27</td><td>기기 연결 방법, &#x27;첫 사장은 너무 어려워&#x27;, 비즈니스 스쿨 라이브</td></tr><tr><td>단골톡</td><td>3</td><td>13</td><td>쇼츠</td></tr><tr><td>도도포인트</td><td>—</td><td>—</td><td>공식 채널 못 찾음</td></tr></tbody></table>
+<h3>1-5. 경쟁사 메시지와 약점 <span class="tag">확인</span></h3>
+<ul>
+<li><b>모두가 &quot;무료·자동·간편&quot;을 말합니다.</b> 쿠폰·단골 관련 글에서 &#x27;무료&#x27;를 말하는 비율이 33~78%, &#x27;자동&#x27;이 18~80%입니다. 이것만으로는 차별점이 되지 않습니다.</li>
+<li><b>토스가 &#x27;쿠폰 문자 비용&#x27;을 공격합니다.</b> &quot;돈 들여 보낸 쿠폰보다 사장님 돈 안 드는 혜택에 손님이 더 반응했어요&quot;(2026-11). 알림톡으로 쿠폰을 보내는 쿠핀 PLUS와 정면으로 부딪칩니다.</li>
+<li><b>사장님·손님 불만</b> (댓글)</li>
+<ul>
+<li>&quot;가입한 적도 없는데 적립금 알림이 왔다, 피싱이냐&quot;(페이히어 2024-12, 도도포인트 2022-09): 매장 이름보다 서비스 이름이 먼저 보이는 메시지가 스팸처럼 보입니다.</li>
+<li>&quot;생일쿠폰이 오발송되어 매장 점주들의 피해가 큽니다&quot;(도도포인트 2024-01)</li>
+<li>&quot;자꾸 스탬프가 줄어든다&quot;(단골플러스 2026-05), &quot;알림톡이 비싸서 안 쓴다&quot;(단골플러스 2019)</li>
+<li>결제 화면 광고 항의(페이히어 2024-04, 토스 2026-11)</li>
+</ul>
+</ul>
+<h2>2. 유입 채널과 자동화할 수 있는 것 (폭넓게)</h2>
+<p>초기 유입 칸은 <span class="tag in">의견</span>입니다. 기준은 &quot;돈을 적게 쓰고, 빨리 시작할 수 있고, 쿠핀 강점이 드러나는가&quot;입니다.</p>
+<table class="nowrap1"><thead><tr><th>묶음</th><th>채널</th><th>경쟁사 현황</th><th>자동화할 수 있는 것</th><th>사람 몫</th><th>초기 유입</th></tr></thead><tbody><tr><td>검색</td><td>네이버 블로그</td><td>5곳 모두 운영</td><td>글감 수집, 초안, 틀 적용, 사실 검사</td><td>주제 선택, 수정, 게시</td><td><b>높음</b></td></tr><tr><td>검색</td><td>쿠핀 자체 블로그·랜딩</td><td>토스·페이히어·단골톡 운영</td><td>네이버 글을 다듬어 함께 싣기, UTM</td><td>게시</td><td>중간</td></tr><tr><td>검색</td><td>AI 검색 (ChatGPT, 네이버 AI 브리핑 등)</td><td>단골톡이 질문형 제목·FAQ로 노림</td><td>정해진 질문을 주기적으로 물어 쿠핀 언급 여부 기록, FAQ 보강</td><td>방향 결정</td><td>중간 (측정부터)</td></tr><tr><td>영상</td><td>유튜브 긴 영상·쇼츠</td><td>모두 약함 (경쟁 공백)</td><td>블로그 글 → 쇼츠 대본, 썸네일 문구</td><td>촬영, 사장님 섭외</td><td>중간</td></tr><tr><td>SNS</td><td>인스타그램</td><td>토스만 반응 큼</td><td>카드 문구, 이벤트 기획, 응모 집계 (공식 API)</td><td>게시, 가게 섭외, 당첨 확정</td><td>중간</td></tr><tr><td>SNS</td><td>카카오톡 채널</td><td>도도포인트가 홍보 글 게시</td><td>소식 글 변환, 상담 첫 답변 초안</td><td>상담</td><td>낮음 (가입 후 관계용)</td></tr><tr><td>커뮤니티</td><td>&#x27;아프니까 사장이다&#x27; 등 자영업 카페</td><td>계정 대기</td><td>고민 키워드 주간 정리 → 글감</td><td><b>답글은 사람이 직접</b> (카페 홍보 규정 확인)</td><td>중간</td></tr><tr><td>커뮤니티</td><td>지역 상인회·오픈채팅</td><td>단골톡이 상인회 대상 글을 씀</td><td>상인회 제안서 초안</td><td>방문, 관계</td><td>중간</td></tr><tr><td>플랫폼</td><td>앱스토어 리뷰</td><td>도도포인트 손님 앱: 구글플레이 50만+ 설치, 앱스토어 4.3점</td><td>경쟁사 앱 리뷰 불만 모니터링, 쿠핀 앱 리뷰 답변 초안</td><td>—</td><td>낮음 (소재 발굴)</td></tr><tr><td>플랫폼</td><td>네이버 플레이스·당근</td><td>무료 쿠폰 기능이 있는 대체재</td><td>쿠핀 매장용 안내 문구</td><td>—</td><td>낮음</td></tr><tr><td>광고</td><td>네이버 검색광고, 메타 광고</td><td>—</td><td>키워드 후보, 광고 문구·시안 여러 개</td><td>예산·집행</td><td><b>보류</b> (비용)</td></tr><tr><td>제휴</td><td>지자체·공공 지원사업</td><td>플레이스앤이 &quot;자부담 0원 지원사업&quot; 홍보</td><td>공고 모니터링 → 요약 → 신청서·제안서 초안</td><td>신청, 계약</td><td><b>높음</b></td></tr><tr><td>제휴</td><td>POS·VAN 대리점, 프랜차이즈 본사</td><td>단말기 회사는 대리점으로 유통</td><td>대리점·본사용 소개 자료 초안</td><td>협상</td><td>중간</td></tr><tr><td>제휴</td><td>박람회 (카페쇼 등)</td><td>페이히어 카페쇼 이벤트가 반응 1위</td><td>일정 모니터링, 현장 문의 후속 메시지</td><td>참가 결정</td><td>낮음 (비용)</td></tr><tr><td>제품 안</td><td>손님 쿠폰 화면 한 줄 (&quot;사장님이라면 시작하기&quot;)</td><td>경쟁사는 하지 않음</td><td>노출·클릭·가입 집계</td><td>문구·위치 결정</td><td><b>높음</b> (매장이 늘수록 커짐)</td></tr><tr><td>제품 안</td><td>사장님 → 사장님 추천</td><td>—</td><td>추천 링크, 가입 확인, 크레딧 안내</td><td>보상 결정</td><td>중간</td></tr><tr><td>퍼널 안</td><td>문의·가입 중단·승인 대기</td><td>—</td><td>즉시 첫 답변, 이어하기 안내, 운영자 알림</td><td>상담, 승인</td><td><b>높음</b></td></tr><tr><td>모니터링</td><td>경쟁사 새 글·영상·광고</td><td>—</td><td>새 글 감지 → 요약 → 우리 글감·반박 메시지</td><td>대응 결정</td><td>(간접)</td></tr></tbody></table>
+<h2>3. 우리가 만들 수 있는 방향 (초기 유입 기준)</h2>
+<h3>3-1. 판단 기준</h3>
+<ol>
+<li>이미 사장님이 오고 있는 길을 넓히는가</li>
+<li>돈을 거의 안 쓰고 지금 시작할 수 있는가</li>
+<li>경쟁사가 비어 있거나 쿠핀만 할 수 있는가</li>
+<li>봇이 실제로 사람 일을 줄이는가</li>
+</ol>
+<h3>3-2. 추천 순서 <span class="tag in">의견</span></h3>
+<table class="nowrap1"><thead><tr><th>순서</th><th>방향</th><th>이유</th><th>봇이 줄이는 일</th></tr></thead><tbody><tr><td>1</td><td><b>검색 콘텐츠</b>: 네이버 블로그와 자체 블로그에 같은 글</td><td>사장님은 고민을 검색합니다. 경쟁사가 모두 하는 기본기입니다</td><td>글감 찾기, 초안, 틀 맞추기, 사실 검사</td></tr><tr><td>2</td><td><b>손님 → 사장님 루프</b>: 쿠폰 화면 한 줄 + 쿠핀 매장 이벤트</td><td>인스타 데이터상 반응하는 쪽은 손님입니다. 쿠핀은 손님에게 쿠폰이 가는 서비스라, 쿠폰 자체가 광고판이 됩니다. 경쟁사는 하지 않습니다</td><td>이벤트 기획, 응모·성과 집계</td></tr><tr><td>3</td><td><b>관심 보인 사장님 회수</b></td><td>가장 가까운 사장님입니다. 답이 늦으면 식습니다</td><td>즉시 첫 답변, 이탈 안내, 승인 지연 알림</td></tr><tr><td>4</td><td><b>지원사업·제휴 모니터링 + 영업 준비</b></td><td>회사의 주 유입 경로가 영업이고, 공고 하나로 여러 매장이 한 번에 옵니다</td><td>공고 찾기·요약, 제안서 초안, 매장 브리프</td></tr><tr><td>다음</td><td>유튜브 쇼츠, AI 검색 노출, 카페</td><td>유튜브는 경쟁 공백이지만 촬영이 필요합니다. AI 검색은 측정부터 합니다. 카페는 계정을 받은 뒤 합니다</td><td>대본, 정기 점검, 고민 정리</td></tr></tbody></table>
+<h3>3-3. 경쟁사 분석 방향에 대한 의견</h3>
+<ul>
+<li><b>광고 역추적은 얻는 게 적습니다.</b> 국내 광고는 지출·노출 수가 공개되지 않고, 네이버·카카오는 광고 라이브러리가 없습니다.</li>
+<li><b>대신 &#x27;경쟁사 콘텐츠와 불만 모니터링&#x27;이 실제로 쓸모 있었습니다.</b> 글 틀, 반응 나는 형식, 불만 댓글, 토스의 비용 공격 메시지가 모두 여기서 나왔습니다.</li>
+<li>그래서 경쟁사 분석을 <b>&quot;새 글·새 영상 감지 → 우리 글감과 반박 메시지로 연결&quot;</b>로 바꾸자고 제안합니다.</li>
+</ul>
+<h3>3-4. 이렇게 하면 더 좋겠다 <span class="tag in">의견</span></h3>
+<ol>
+<li><b>가입 UTM 데이터부터 봅시다.</b> PLUS 가입에는 유입 출처가 이미 기록됩니다. 지금 사장님이 어디서 오는지 보면 위 순서를 근거 있게 고칠 수 있습니다.</li>
+<li><b>글 하나를 다섯 곳에 씁니다.</b> 블로그 원글 하나로 자체 블로그, 인스타 카드, 쇼츠 대본, 카카오채널 소식을 만듭니다(토스 방식). 봇이 가장 잘하는 일입니다.</li>
+<li><b>모든 링크에 채널별 UTM을 붙입니다.</b> 어떤 채널이 가입으로 이어지는지 알 수 있습니다.</li>
+<li><b>경쟁사 불만을 우리 약속으로 바꿉니다.</b> 예: 발송 전 미리보기·확인 단계, 매장 이름이 먼저 보이는 메시지, 발송 비용 공개. 제품 확인이 필요한 사항입니다.</li>
+<li><b>사장님 사례를 하나라도 빨리 만듭니다.</b> 반응이 가장 큰 콘텐츠는 실제 사장님 이야기와 숫자였습니다. 숫자는 사장님 동의를 받은 실제 데이터만 씁니다.</li>
+</ol>
+<h2>4. 채널별 봇 적용 방법</h2>
+<ul>
+<li>모든 봇은 <b>언제(트리거) → 무엇을 받아서(입력) → 무엇을 하고 → 사람이 어디서 확인하는지</b> 순서로 적었습니다.</li>
+<li><b>공통 규칙</b></li>
+<ul>
+<li>외부 게시·발송은 사람이 승인한 뒤에만 합니다.</li>
+<li>입력에 없는 숫자는 쓰지 않습니다.</li>
+<li>경쟁사 실명을 비방하지 않습니다.</li>
+</ul>
+</ul>
+<h3>① 블로그 글 봇 (방향 1)</h3>
+<table class="nowrap1"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>언제</td><td>정해진 날 (예: 주 2회) + 정책 이슈 감지 시 (세금 신고 기간, 지원금, 쿠폰 제도 변경)</td></tr><tr><td>입력</td><td>글감 후보 (경쟁사 새 글 주제, 정책 뉴스, 카페 고민), 1장의 글 틀, 쿠핀 기능 사실 목록 (제품에서 확인한 것만)</td></tr><tr><td>봇이 하는 일</td><td>주제 후보 5개 제안 → 사람이 1개 고름 → 초안 (질문형 제목, 첫 문단 3문장, 질문형 소제목, FAQ, CTA + UTM) → 자동 검사 (입력에 없는 숫자, 기능 사실과 다른 문장, 금지 표현)</td></tr><tr><td>사람</td><td>주제 선택, 수정, 이미지, 게시</td></tr><tr><td>측정</td><td>글별 UTM 방문 → 문의·가입</td></tr><tr><td>준비된 것</td><td>이 틀로 쓴 초안 2편 (정보성 1편, 서비스 홍보 1편)</td></tr></tbody></table>
+<h3>② 바꿔 쓰기 봇 (글 하나 → 여러 채널)</h3>
+<table class="nowrap1"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>언제</td><td>블로그 글이 게시되면</td></tr><tr><td>입력</td><td>게시된 원글, 채널별 틀 (인스타 카드 4~6장, 쇼츠 30~60초 대본, 카카오채널 소식 300자)</td></tr><tr><td>봇이 하는 일</td><td>채널별 문안, 해시태그 (브랜드 1개 + 업종 검색어 3~5개), 채널별 UTM</td></tr><tr><td>사람</td><td>디자인, 촬영, 게시</td></tr><tr><td>측정</td><td>채널별 UTM 비교</td></tr></tbody></table>
+<h3>③ 가게 이벤트 봇 (방향 2, 인스타그램)</h3>
+<table class="nowrap1"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>언제</td><td>월 1회 기획 + 이벤트 기간 동안 매일</td></tr><tr><td>입력</td><td>참여 의사가 있는 쿠핀 매장 정보, 이벤트 틀 (가게 계정 태그 + 손님 응모 + 그 가게 쿠폰 경품)</td></tr><tr><td>봇이 하는 일</td><td>기획안·캡션 초안 → 응모 댓글 집계 (우리 계정 게시물만, 공식 API) → 조건 미달·중복 걸러 추첨 후보 정리 → 결과 리포트 (응모 수, 새 팔로워, 쿠폰 사용, 사장님 문의)</td></tr><tr><td>사람</td><td>가게 섭외·동의, 게시, 당첨 확정, 경품 지급</td></tr><tr><td>측정</td><td>이벤트 뒤 &#x27;사장님이라면 시작하기&#x27; 클릭과 가입</td></tr></tbody></table>
+<h3>④ 문의·가입 회수 봇 (방향 3)</h3>
+<table class="nowrap1"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>언제</td><td>문의 접수 즉시 / 가입 시작 후 24시간 미완료 / 승인 대기 기준 시간 초과 / 가입 후 7일간 첫 쿠폰 미발송</td></tr><tr><td>입력</td><td>문의 내용, 업종, 가입 단계 (서비스가 알려 주는 정보)</td></tr><tr><td>봇이 하는 일</td><td>업종 맞춤 첫 답변 (쿠폰 예시 포함), 이어하기 안내 문안, 운영자 알림, 첫 쿠폰 예시</td></tr><tr><td>사람</td><td>상담 전화, 승인, 예외 처리</td></tr><tr><td>측정</td><td>문의 → 상담까지 시간, 단계별 이탈률, 가입 → 첫 발송 비율</td></tr><tr><td>주의</td><td>가입 전 사장님에게 보내는 안내가 광고성인지, 수신 동의가 필요한지 확인 필요</td></tr></tbody></table>
+<h3>⑤ 지원사업·제휴 봇 (방향 4)</h3>
+<table class="nowrap1"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>언제</td><td>매일 공고 확인</td></tr><tr><td>입력</td><td>공공 지원사업 공고 (기업마당 등 공식 공고 목록), 지자체·상인회 소식</td></tr><tr><td>봇이 하는 일</td><td>&quot;소상공인 디지털·스마트상점·고객관리&quot; 관련 공고를 골라 요약 (대상, 기간, 공급 업체 조건) → 참여 가능성 메모 → 제안서·신청서 초안</td></tr><tr><td>사람</td><td>참여 결정, 서류 제출, 계약</td></tr><tr><td>측정</td><td>공고 → 신청 → 선정 → 참여 매장 수</td></tr></tbody></table>
+<h3>⑥ 영업 준비 봇 (방향 4)</h3>
+<table class="nowrap1"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>언제</td><td>영업 담당자가 지역·업종을 고르면</td></tr><tr><td>입력</td><td>공개된 매장 정보 (업종, 위치, 리뷰 주제)</td></tr><tr><td>봇이 하는 일</td><td>매장별 한 장 브리프 (손님층, 쿠폰을 쓸 만한 상황 2~3개), 맞춤 제안 문구</td></tr><tr><td>사람</td><td>방문, 연락, 계약</td></tr><tr><td>주의</td><td>공개 정보만 쓰고 개인 연락처는 모으지 않습니다</td></tr></tbody></table>
+<h3>⑦ 모니터링 봇 (경쟁사·커뮤니티·AI 검색)</h3>
+<table><thead><tr><th>대상</th><th>언제</th><th>봇이 하는 일</th><th>사람</th></tr></thead><tbody><tr><td>경쟁사 블로그·유튜브</td><td>매일</td><td>새 글·영상 감지 → 주제·메시지 요약 → 주간 리포트 + 우리 글감</td><td>대응 여부 결정</td></tr><tr><td>카페 고민</td><td>주 1회 (계정 받은 뒤)</td><td>사장님 고민 키워드·질문 정리 → 블로그 글감</td><td>직접 답글 (홍보 규정 확인)</td></tr><tr><td>AI 검색 노출</td><td>주 1회</td><td>정해진 질문 10개 (&quot;카페 쿠폰 발송 서비스 추천&quot; 등)를 묻고 쿠핀·경쟁사 언급 여부 기록</td><td>FAQ 글 보강 방향 결정</td></tr><tr><td>경쟁사 앱 리뷰</td><td>주 1회</td><td>새 리뷰 불만 분류 → 메시지 소재</td><td>—</td></tr></tbody></table>
+<ul>
+<li><b>수집 방식은 정해야 합니다.</b> 네이버 블로그·카페는 robots.txt가 봇 수집을 막습니다. 블로그 RSS 주소도 마찬가지입니다. 인스타그램은 자동 수집이 이용약관 위반입니다. 공식 피드·목록이 있는 유튜브와 공공 공고부터 하는 것을 제안합니다.</li>
+</ul>
+<h3>봇이 언제 호출되나 (요약)</h3>
+<table><thead><tr><th>트리거</th><th>해당 봇</th></tr></thead><tbody><tr><td>정해진 시간</td><td>① 블로그 (주 2회), ⑤ 공고 (매일), ⑦ 모니터링 (매일·주 1회), ③ 이벤트 기획 (월 1회)</td></tr><tr><td>사건 발생</td><td>① 정책 이슈, ② 글 게시, ③ 응모 댓글, ④ 문의·가입 단계 변화</td></tr><tr><td>사람이 요청</td><td>⑥ 영업 준비, ① 주제를 정해 준 글</td></tr></tbody></table>
+<h2>5. 확인 부탁드릴 것</h2>
+<table><thead><tr><th>항목</th><th>누가</th></tr></thead><tbody><tr><td>쿠핀 PLUS 블로그·인스타·유튜브 계정을 운영할지</td><td>사수님·PO</td></tr><tr><td>PLUS 가입 UTM 데이터를 볼 수 있는지</td><td>사수님</td></tr><tr><td>손님 쿠폰 화면에 &quot;사장님이라면 시작하기&quot;를 넣을 수 있는지 (매장 사장님 동의 필요 여부)</td><td>PO</td></tr><tr><td>경쟁사·카페 모니터링 수집 방식 (robots.txt)</td><td>사수님</td></tr><tr><td>이번 네이버 블로그 수집 방식: 화면용이 아닌 글 목록·댓글 주소를 직접 요청했고, robots.txt가 막는 경로가 포함됩니다. 원자료 보관 여부와 앞으로의 방식</td><td>사수님</td></tr><tr><td>가입 전 사장님에게 보내는 안내의 광고성·수신 동의</td><td>사수님</td></tr><tr><td>지원사업 공급 업체로 등록할 조건</td><td>사수님</td></tr><tr><td>광고 예산</td><td>보류</td></tr><tr><td>&#x27;아프니까 사장이다&#x27; 카페 조사</td><td>회사 계정을 받은 뒤</td></tr></tbody></table><h2>근거 출처</h2><p class="muted">수치는 2026-12-02~03에 공개 화면에서 확인했습니다. 블로그·인스타그램 글별 주소는 수집 데이터의 각 행에 있습니다.</p><table><thead><tr><th>항목</th><th>주소</th></tr></thead><tbody><tr><td>경쟁사 네이버 블로그</td><td>https://blog.naver.com/toss_place · https://blog.naver.com/payhere · https://blog.naver.com/runningdodo · https://blog.naver.com/nicedgteam</td></tr><tr><td>경쟁사 자체 블로그</td><td>https://tossplace.com/story · https://payhere.in/blog/ · https://blog.payhere.in/ · https://dangoltalk.co.kr/blog</td></tr><tr><td>경쟁사 인스타그램</td><td>https://www.instagram.com/toss.place/ · /payhere.in/ · /dangoltalk/ · /placen_official/ · /dodopoint_official/</td></tr><tr><td>경쟁사 유튜브</td><td>https://www.youtube.com/@payhere_in · https://www.youtube.com/@toss_place · https://www.youtube.com/@dangoltok_official</td></tr><tr><td>도도포인트 손님 앱</td><td>https://play.google.com/store/apps/details?id=com.fnb.dodo (설치 수), AppInsider 집계(앱스토어 평점)</td></tr><tr><td>네이버 robots.txt</td><td>https://m.blog.naver.com/robots.txt · https://rss.blog.naver.com/robots.txt</td></tr></tbody></table></body></html>

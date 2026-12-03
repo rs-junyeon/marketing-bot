@@ -98,6 +98,8 @@
 | `tools/ig_images/` | 북마클릿으로 모은 슬라이드 이미지를 내려받아 macOS Vision으로 글자를 읽는 도구(`fetch_ocr.py` → `raw/ig-ocr.json`) |
 | `tools/ig_bookmarklet/` | 북마클릿 소스(`collect.js`, `export.js`)와 설치 페이지 생성기(`build.py` → `install.html`) |
 | `벤치마킹-공통-특징.md` | 경쟁사 글의 공통 말투·구조·제목·CTA·주제 비율과 쿠핀 PLUS용 글 틀 |
+| `유입-채널과-봇-적용-방안.md` | 회의 할 일 2~4번: 유입 채널 전체 목록, 초기 유입 기준 방향, 채널별 봇 적용(트리거·입력·사람 확인) |
+| `report/` | 회의 자료 원본(`meeting.md`)과 생성기. `./report/final.sh` → `final/경쟁사-채널-조사와-봇-적용-방안.pdf` |
 
 모든 글 CSV에는 `plus_relevance`(핵심/관련/무관)와 `plus_topics` 칸이 있습니다. 쿠핀 PLUS 주제(쿠폰·단골·적립·고객관리·알림톡)의 글만 걸러 볼 때 씁니다. 기준은 `tools/build_records.py`의 `plus_relevance()`에 있습니다.
 
