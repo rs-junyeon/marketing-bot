@@ -3,6 +3,7 @@ data/
 .env
 docs/diagrams/.venv/
 __pycache__/
+.DS_Store
 
 # 경쟁사 채널 원자료(댓글 작성자 등 개인정보 포함) — 커밋 금지
 channels/raw/
